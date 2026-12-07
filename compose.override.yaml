@@ -1,18 +1,13 @@
 
+# Run PHP and Node as the owner of the bind-mounted project files so Composer,
+# Encore and PHP-FPM can share var/cache, var/log, vendor and node_modules.
 services:
-###> doctrine/doctrine-bundle ###
-  database:
-    ports:
-      - "5432"
-###< doctrine/doctrine-bundle ###
-
-###> symfony/mailer ###
-  mailer:
-    image: axllent/mailpit
-    ports:
-      - "1025"
-      - "8025"
+  php:
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
     environment:
-      MP_SMTP_AUTH_ACCEPT_ANY: 1
-      MP_SMTP_AUTH_ALLOW_INSECURE: 1
-###< symfony/mailer ###
+      COMPOSER_HOME: /tmp/composer
+
+  node:
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    environment:
+      NPM_CONFIG_CACHE: /tmp/npm-cache
