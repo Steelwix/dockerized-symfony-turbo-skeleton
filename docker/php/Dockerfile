@@ -1,4 +1,4 @@
-FROM php:8.4-fpm-alpine
+FROM php:8.4.29-fpm-alpine
 
 RUN apk add --no-cache \
     git \
