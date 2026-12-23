@@ -1,10 +1,23 @@
-
-
-<header class="fixed-top d-flex justify-content-center mt-3">
-    <nav class="">
-{#        <a class="fw-bold" href="#home">HOME</a>#}
-
+<header class="sgl-navbar fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark py-2" aria-label="Navigation principale">
+        <div class="container-xl">
+            <a class="navbar-brand sgl-brand" href="{{ path('app_home') }}" aria-label="SGL — accueil"><span aria-hidden="true">♜</span> SGL</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#sglNavigation" aria-controls="sglNavigation" aria-expanded="false" aria-label="Ouvrir le menu"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="sglNavigation">
+                <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-4">
+                    <li class="nav-item"><a class="nav-link active" href="#association">L'ASSOCIATION <span class="sgl-chevron">⌄</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="#jeux">TOURNAMENT CENTER <span class="sgl-chevron">⌄</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="#actualites">ACTUALITÉS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">CONTACT</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#back-office">BACK-OFFICE</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3 sgl-nav-end">
+                    <a class="sgl-social" href="#discord" aria-label="Discord">◉</a>
+                    <a class="sgl-social" href="#instagram" aria-label="Instagram">◎</a>
+                    <span class="sgl-nav-divider"></span>
+                    <div class="sgl-language"><a class="active" href="#fr" lang="fr">FR</a><span>/</span><a href="#en" lang="en">EN</a></div>
+                </div>
+            </div>
+        </div>
     </nav>
 </header>
-
-

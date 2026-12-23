@@ -1,29 +1,123 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Symfony Turbo Skeleton{% endblock %}
+{% block title %}SGL Esport — Simulation Games League{% endblock %}
 
 {% block body %}
-<main class="min-vh-100 bg-dark text-light d-flex align-items-center py-5" data-bs-theme="dark">
-    <div class="container">
-        <div class="mx-auto" style="max-width: 720px">
-            <p class="small fw-semibold text-info text-uppercase mb-2">Symfony · Bootstrap · Turbo</p>
-            <h1 class="display-6 fw-bold mb-2">Symfony Turbo Skeleton</h1>
-            <p class="text-white-50 mb-4">Une base simple pour commencer ton projet.</p>
-
-            <section class="border border-secondary rounded-3 bg-black bg-opacity-25 p-4">
-                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
-                    <div>
-                        <h2 class="h5 mb-1">Tester Turbo Stream</h2>
-                        <p class="small text-white-50 mb-0">Ajoute un message sans recharger la page.</p>
+<main class="sgl-home">
+    <section class="sgl-hero d-flex align-items-center text-center text-light">
+        <div class="container position-relative py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <h1 class="sgl-display mb-4">PERDRE ET GAGNER</h1>
+                    <div class="d-flex justify-content-center gap-2 flex-wrap mb-5">
+                        <a class="btn sgl-btn-gold" href="#equipe">CRÉER SON COMPTE</a>
+                        <a class="btn btn-outline-light rounded-0 px-4 py-3 fw-semibold" href="#association">EN SAVOIR PLUS</a>
                     </div>
-                    <a class="btn btn-info text-dark flex-shrink-0" href="{{ path('app_turbo_load') }}" data-turbo-stream>
-                        Ajouter un message
-                    </a>
+                    <div class="row justify-content-center border-top border-secondary pt-3 g-3 sgl-game-links">
+                        <div class="col-4"><span>SIMRACING</span><br><a href="#jeux">F1 EA ↗, LMU ↗</a></div>
+                        <div class="col-4"><span>FLIGHT SIMULATOR</span><br><a href="#jeux">DCS WORLD ↗</a></div>
+                        <div class="col-4"><span>MILSIM</span><br><a href="#jeux">TARKOV ARENA ↗, BODYCAM ↗</a></div>
+                    </div>
                 </div>
-
-                <div id="turbo" class="d-grid gap-2 mt-3" aria-live="polite" aria-relevant="additions"></div>
-            </section>
+            </div>
         </div>
+    </section>
+
+    <div class="container py-5">
+        <section id="jeux" class="py-5 mb-5">
+            <h2 class="sgl-display mb-4">PLAY-TO-<span class="sgl-gold">ECO</span></h2>
+            <div class="sgl-frame p-4 p-lg-5">
+                <div class="row align-items-center g-4 mb-4">
+                    <div class="col-lg-6">
+                        <span class="badge sgl-badge rounded-0 mb-3">EN COURS DE DÉVELOPPEMENT</span>
+                        <p>Plus vous participez, plus vous cumulez des Simulation Points (SP). Ces derniers seront dépensables à certains niveaux d'une branche de développement.</p>
+                        <p class="mb-0">À vous de choisir la marque et d'aller jusqu'au palier voulu !</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="sgl-progression" aria-label="Progression des Simulation Points">
+                            <div class="d-flex justify-content-between small text-secondary mb-2"><span>0SP</span><span>200SP</span><span>500SP</span><span>1000SP</span><span>2000SP</span><span>3000SP</span><span>5000SP</span></div>
+                            <div class="progress rounded-0" style="height: 3px"><div class="progress-bar sgl-progress" style="width: 62%"></div></div>
+                            <div class="d-flex justify-content-between text-secondary mt-2"><span>●</span><span>●</span><span>●</span><span>●</span><span>●</span><span>●</span><span>●</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4 border-top border-secondary pt-3">
+                    <div class="col-md-4"><span class="sgl-gold small">1 - Choisir sa branche de développement</span><p class="mt-2 mb-0">Nos partenaires seront principalement des vendeurs de matériel informatiques et de simulation. Vous pourrez choisir parmi plusieurs marques partenaires.</p></div>
+                    <div class="col-md-4"><span class="sgl-gold small">2 - Participez et cumulez des Simulation Points</span><p class="mt-2 mb-0">À force de participer, vous allez cumuler des points, à votre rythme (même les derniers gagnent des points alors pas de pression).</p></div>
+                    <div class="col-md-4"><span class="sgl-gold small">3 - Dépensez vos points et économisez</span><p class="mt-2 mb-0">À vous de choisir, cumulez plus pour économiser plus, ou dépensez vos points plus rapidement et économiser moins.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5 mb-5">
+            <h2 class="sgl-display mb-4">DOUBLE<br>CLASSEMENT</h2>
+            <div class="row g-3">
+                {% for title in ['CLASSEMENT DE PERFORMANCE', 'CLASSEMENT DE PERFORMANCE'] %}
+                    <div class="col-md-6"><div class="sgl-frame p-4 h-100"><span class="badge sgl-badge rounded-0 mb-3">{{ title }}</span><p class="mb-0">Vos performances, qui dépendent de votre position dans les tournois vous permettent de gagner ou perdre des Performance Points (PP) qui servent à déterminer le classement ainsi que les membres du Panthéon une fois par an.</p></div></div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="py-5 mb-5">
+            <h2 class="sgl-display mb-4">OBJECTIFS</h2>
+            <div class="row g-3">
+                {% for item in [{name:'Joueurs',value:'—',desc:'Comptes joueurs créés'}, {name:'Tournois',value:'—',desc:'Tournois créés'}, {name:'Satisfaction',value:'— /5',desc:'Note moyenne des avis après tournoi'}] %}
+                    <div class="col-md-4"><div class="sgl-frame p-4 h-100"><span class="sgl-gold small">{{ item.name }}</span><div class="sgl-display fs-1 my-4">{{ item.value }}</div><p class="mb-0">{{ item.desc }}</p></div></div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="py-5 mb-5">
+            <h2 class="sgl-display mb-3">FEUILLE DE ROUTE</h2>
+            <div class="d-flex gap-2 mb-4"><span class="badge bg-success rounded-0">TERMINÉ</span><span class="badge sgl-badge rounded-0">EN COURS</span><span class="badge bg-secondary rounded-0">PRÉVU</span></div>
+            <div class="row justify-content-center g-3">
+                <div class="col-lg-5"><article class="sgl-frame p-4"><span class="text-secondary small">PLATEFORME</span><span class="badge sgl-badge rounded-0 float-end">EN COURS</span><h3 class="sgl-display fs-3 mt-2">TOURNAMENT CENTER</h3><p>Inscriptions, calendrier, résultats et Panthéon des tournois.</p><div class="d-flex justify-content-between small mb-2"><span>AVANCEMENT</span><span>60 %</span></div><div class="progress rounded-0 sgl-track"><div class="progress-bar sgl-progress" style="width:60%"></div></div><div class="row mt-3"><div class="col"><span class="small text-secondary">PROCHAINE ÉTAPE</span><br>À définir</div><div class="col"><span class="small text-secondary">ÉCHÉANCE</span><br>À définir</div></div></article></div>
+            </div>
+            <div class="text-center text-secondary mt-3">▪　●　●　●</div>
+        </section>
+
+        <section id="association" class="py-5 mb-5">
+            <div class="row g-4">
+                <div class="col-lg-5"><h2 class="sgl-display mb-3">NOS<br>VALEURS</h2><p>Ces valeurs sont la ligne de conduite de l'association. Elles comportent les 3 points clés de la réglementation sur l'ensemble des moyens de Simulation Games League.</p></div>
+                <div class="col-lg-7">
+                    {% for value in [
+                        {n:'01',title:'ACCESSIBILITÉ ET RESPECT',copy:"Tout le monde a sa place chez nous. Débutant, intermédiaire ou pro mais également joueur et joueuse. Nous tenons à appliquer une modération qui permet à chacun et chacune de s'amuser, d'apprendre et de se dépasser sans jugement."},
+                        {n:'02',title:'DÉVELOPPEMENT',copy:"Nous souhaitons pas uniquement développer les compétitions mais de créer un écosystème complet tout en permettant de faciliter l'accès au matériel aux joueurs et joueuses."},
+                        {n:'03',title:'VALEUR 3',copy:'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'}
+                    ] %}
+                        <article class="sgl-frame p-4 mb-3"><span class="sgl-gold small">{{ value.n }}</span><h3 class="sgl-display fs-3 mt-3">{{ value.title }}</h3><p class="mb-0">{{ value.copy }}</p></article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section id="equipe" class="py-5 mb-5">
+            <h2 class="sgl-display mb-4">L'ÉQUIPE</h2>
+            <div class="row g-3">
+                {% for role in ['PRÉSIDENT·E','TRÉSORIER·E','SECRÉTAIRE','RESPONSABLE TOURNOIS'] %}
+                    <div class="col-sm-6 col-xl-3"><article class="sgl-frame p-3 h-100"><div class="sgl-avatar d-flex align-items-center justify-content-center mb-3"><span aria-hidden="true">♙</span></div><span class="sgl-gold small">{{ role }}</span><h3 class="sgl-display fs-3 mb-0">PSEUDO</h3><strong>Prénom Nom</strong><p class="mt-3">Courte présentation à compléter : parcours, rôle dans l'association, jeux pratiqués (2 à 3 lignes).</p><span class="sgl-tag">SIMRACING</span><br><span class="sgl-tag mt-1">FLIGHT SIMULATOR</span></article></div>
+                {% endfor %}
+            </div>
+            <div class="text-center mt-4">Envie de participer à l'aventure SGL ? <a href="#contact" class="btn sgl-btn-gold ms-2">REJOINDRE L'ÉQUIPE</a></div>
+        </section>
+
+        <section class="py-5 mb-5">
+            <h2 class="sgl-display mb-4">STATUTS ET<br>RÈGLEMENTS</h2>
+            {% for document in [
+                {title:"STATUTS DE L'ASSOCIATION",description:'Objet, fonctionnement et organisation de Simulation Games League.'},
+                {title:'RÈGLEMENT INTÉRIEUR',description:"Règles de vie de l'association et de ses espaces communautaires."}
+            ] %}
+                <div class="sgl-frame d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 p-4 mb-2"><div><h3 class="sgl-display fs-3 mb-1">{{ document.title }}</h3><p class="mb-1">{{ document.description }}</p><small class="text-secondary">PDF · MIS À JOUR LE <span class="sgl-gold">[DATE]</span></small></div><a class="btn btn-outline-light rounded-0 px-4" href="#">TÉLÉCHARGER</a></div>
+            {% endfor %}
+        </section>
     </div>
 </main>
+<footer id="contact" class="sgl-footer py-5">
+    <div class="container"><div class="row g-4">
+        <div class="col-md-5"><div class="sgl-display fs-2">♜ SGL</div><small>Simulation Games League — association loi 1901.</small><div class="mt-3">◉　◎</div></div>
+        <div class="col-6 col-md-2"><ul class="list-unstyled"><li><a href="#association">L'ASSOCIATION</a></li><li><a href="#equipe">ADHÉSION</a></li><li><a href="#equipe">REJOINDRE LE STAFF</a></li><li><a href="#jeux">TOURNAMENT CENTER</a></li><li><a href="#equipe">CRÉER SON COMPTE</a></li><li><a href="#">ACTUALITÉS</a></li><li><a href="#contact">CONTACT</a></li></ul></div>
+        <div class="col-6 col-md-2"><ul class="list-unstyled"><li><a href="#">ARTICLE</a></li><li><a href="#">PAGE TYPE</a></li><li><a href="#">RECHERCHE</a></li><li><a href="#">ERREUR 404</a></li></ul></div>
+        <div class="col-6 col-md-3"><ul class="list-unstyled"><li><a href="#">MENTIONS LÉGALES</a></li><li><a href="#">CGU</a></li><li><a href="#">POLITIQUE DES COOKIES</a></li></ul></div>
+    </div><hr class="border-secondary mt-4"><small class="text-secondary">© Simulation Games League</small></div>
+</footer>
 {% endblock %}
